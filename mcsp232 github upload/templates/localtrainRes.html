@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Train Search</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+
+    body {
+      height: 130vh;
+      background: linear-gradient(135deg, #4a90e2, #9013fe);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    nav {
+      width: 100%;
+      background-color: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+      color: white;
+      position: fixed;
+      top: 0;
+      z-index: 10;
+    }
+
+    nav .logo { font-size: 26px; font-weight: bold; }
+
+    nav ul { display: flex; list-style: none; }
+    nav ul li { margin-left: 30px; }
+    nav ul li a { text-decoration: none; color: white; font-size: 18px; transition: color 0.3s; }
+    nav ul li a:hover { color: #d0d0d0; }
+
+    li.dropdown { display: inline-block; position: relative; }
+    .dropdown-content {
+      display: block;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      position: absolute;
+      background-color: white;
+      border-radius: 10px;
+      min-width: 180px;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.25);
+      transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+      overflow: hidden;
+    }
+    .dropdown:hover .dropdown-content { opacity: 1; transform: translateY(0); visibility: visible; }
+    .dropdown-content a { color: #333; padding: 14px 18px; text-decoration: none; display: block; font-size: 16px; transition: background-color 0.2s ease; }
+    .dropdown-content a:hover { background-color: #f2f2f2; }
+
+    .search-container {
+      background-color: white;
+      padding: 40px 50px;
+      border-radius: 18px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      margin-top: 144px;
+      margin-bottom: 344px;
+      text-align: center;
+      width: 90%;
+      max-width: 800px;
+    }
+
+    .dropdown-inline { display: inline-block; margin: 0 15px; }
+    select {
+      padding: 10px;
+      font-size: 16px;
+      border-radius: 10px;
+      border: 1px solid #aaa;
+    }
+    .search-btn {
+      margin-left: 20px;
+      background-color: #4a90e2;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 20px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .search-btn:hover { background-color: #3c7cd7; }
+
+    table {
+      margin-top: 30px;
+      border-collapse: collapse;
+      width: 100%;
+      background-color: #fafafa;
+      color: #333;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    table, th, td { border: 1px solid #ddd; }
+    th, td { padding: 14px; text-align: center; }
+    th { background-color: #4a90e2; color: white; }
+    .book { background: green; color: white; border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer; }
+    
+  
+  .button-link {
+    background-color: #4CAF50; /* Green background */
+    border: none; /* Remove border */
+    color: white; /* White text */
+    padding: 15px 32px; /* Some padding */
+    text-align: center; /* Center the text */
+    text-decoration: none; /* Remove underline */
+    display: inline-block; /* Make it block-level for padding/margin */
+    font-size: 16px;
+    cursor: pointer; /* Add a mouse pointer on hover */
+  }
+
+
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="logo">Train Ticket Booking</div>
+    <ul>
+      <li><a href="{{ url_for('home') }}">Home</a></li>
+      <li><a href="{{ url_for('logout') }}">Logout</a></li>
+      <li class="dropdown"><a href="#" class="dropbtn">Reservation</a>
+        <div class="dropdown-content">
+          <a href="#">Local Ticket</a>
+          <a href="#">Mail Express</a>
+          <a href="#">Super Fast</a>
+        </div>     
+      </li>
+      <li><a href="{{ url_for('help') }}">Help</a></li>
+    </ul>
+  </nav>
+
+  <div class="search-container">
+    <form method="POST" action="{{ url_for('localtrainRes') }}">
+      <div class="dropdown-inline">
+        <label for="from1" style="font-weight:bold; display:block; margin-bottom:6px;">From</label>
+        <select name="from1" id="from1" required>
+          <option value="">Select</option>
+          {% for option in from_options %}
+            <option value="{{ option }}">{{ option }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="dropdown-inline">
+        <label for="to1" style="font-weight:bold; display:block; margin-bottom:6px;">To</label>
+        <select name="to1" id="to1" required>
+          <option value="">Select</option>
+          {% for option in to_options %}
+            <option value="{{ option }}">{{ option }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+       <div class="dropdown-inline">
+
+  <label for="day1"
+         style="font-weight:bold;
+                display:block;
+                margin-bottom:6px;">
+
+      Day
+
+  </label>
+
+  <select name="day1" id="day1" required>
+
+      <option value="">Select</option>
+
+      <option value="sun">Sunday</option>
+      <option value="mon">Monday</option>
+      <option value="tue">Tuesday</option>
+      <option value="wed">Wednesday</option>
+      <option value="thu">Thursday</option>
+      <option value="fri">Friday</option>
+      <option value="sat">Saturday</option>
+
+  </select>
+
+</div>
+
+      <button type="submit" class="search-btn">Search</button>
+    </form>
+
+    <table>
+      <thead>
+        <tr>
+         <th>Train Number</th>
+         <th>Name</th>
+         <th>Fare</th>
+         <th>Book</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% if trains %}
+          {% for t in trains %}
+          <tr>
+            <td>{{ t.TrainNumber }}</td>
+            <td>{{ t.name }}</td>
+            <td>₹{{ t.local_fare }}</td>
+            <td>
+               <a href="/localPaymentGateway?train_no={{ t.TrainNumber }}"
+                style="background: green;
+                color: white;
+                padding: 8px 14px;
+                border-radius: 6px;
+                text-decoration: none;">
+                Book Ticket
+               </a>
+            </td>
+          </tr>
+          {% endfor %}
+        {% else %}
+          <tr><td colspan="4" style="text-align:center;">No trains found</td></tr>
+        {% endif %}
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

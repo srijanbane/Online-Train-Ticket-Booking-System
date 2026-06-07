@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Passenger Details</title>
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+
+body {
+  height: 130vh;
+  background: linear-gradient(135deg, #4a90e2, #9013fe);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+nav {
+  width: 100%;
+  background-color: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 40px;
+  color: white;
+  position: fixed;
+  top: 0;
+}
+ nav .logo {
+      font-size: 26px;
+      font-weight: bold;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+    }
+
+    nav ul li {
+      margin-left: 30px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: white;
+      font-size: 18px;
+      transition: color 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #d0d0d0;
+    }
+
+    li a, .dropbtn {
+      display: inline-block;
+      color: white;
+      text-decoration: none;
+    }
+
+    li.dropdown {
+      display: inline-block;
+      position: relative;
+    }
+
+    .dropdown-content {
+      display: block;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      position: absolute;
+      background-color: white;
+      border-radius: 10px;
+      min-width: 180px;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.25);
+      transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+      overflow: hidden;
+    }
+
+    .dropdown:hover .dropdown-content {
+      opacity: 1;
+      transform: translateY(0);
+      visibility: visible;
+    }
+
+    .dropdown-content a {
+      color: #333;
+      padding: 14px 18px;
+      text-decoration: none;
+      display: block;
+      font-size: 16px;
+      transition: background-color 0.2s ease;
+    }
+
+    .dropdown-content a:hover {
+      background-color: #f2f2f2;
+    }
+
+.logo { font-size: 26px; font-weight: bold; }
+
+.search-container {
+  background-color: white;
+  padding: 30px;
+  border-radius: 18px;
+  margin-top: 120px;
+  width: 90%;
+  max-width: 900px;
+}
+
+/* compact grid */
+.form-box {
+  display: none;
+  margin-bottom: 20px;
+}
+
+.form-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.form-row input {
+  flex: 1;
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+/* buttons */
+.btn {
+  background-color: #4a90e2;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 15px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.btn:hover { background-color: #3c7cd7; }
+
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">Train Ticket Booking</div>
+  <ul>
+      <li><a href="{{ url_for('home') }}">Home</a></li>
+      <li><a href="logout">logout</a></li>
+      <li class="dropdown"><a href="#" class="dropbtn">Reservation</a>
+        <div class="dropdown-content">
+          <a href="{{ url_for('localtrainRes') }}">Local Ticket</a>
+          <a href="{{ url_for('trainRes') }}">Mail Express</a>
+          <a href="{{ url_for('cancellation') }}">Cancel Ticket</a>
+          
+        </div>
+      </li>
+      <li><a href="{{ url_for('help') }}">Help</a></li>
+  </ul>
+</nav>
+
+<div class="search-container">
+
+<div style="margin-bottom: 15px; font-size: 15px; color: #555;">
+  You selected <b>{{ nop }}</b> passengers
+</div>
+
+<div id="filledCount" style="margin-bottom: 20px; font-size: 15px; color: #333;">
+  Filled: 0 passengers
+</div>  
+
+<form action="/calculate_price" method="POST">
+
+<input type="hidden" name="train_no" value="{{ train_no }}">
+<input type="hidden" name="selClass" value="{{ selClass }}">
+<input type="hidden" name="nop" value="{{ nop }}">
+<input type="hidden" name="date1" value="{{ date1 }}">
+
+  <!-- PERSON 1 -->
+  <div class="form-box" id="form1" style="display:block;">
+    <div class="form-row">
+      <input type="text" name="p1_name" placeholder="Name">
+      <input type="text" placeholder="Age">
+    </div>
+    <div class="form-row">
+      <input type="text" placeholder="Address">
+      <input type="text" name="p1_gender" placeholder="Gender">
+    </div>
+  </div>
+
+  <!-- PERSON 2 -->
+  <div class="form-box" id="form2">
+    <div class="form-row">
+      <input type="text" name="p2_name" placeholder="Name">
+      <input type="text" placeholder="Age">
+    </div>
+    <div class="form-row">
+      <input type="text" placeholder="Address">
+      <input type="text" name="p2_gender" placeholder="Gender">
+    </div>
+  </div>
+
+  <!-- PERSON 3 -->
+  <div class="form-box" id="form3">
+    <div class="form-row">
+      <input type="text" name="p3_name" placeholder="Name">
+      <input type="text" placeholder="Age">
+    </div>
+    <div class="form-row">
+      <input type="text" placeholder="Address">
+      <input type="text" name="p3_gender" placeholder="Gender">
+    </div>
+  </div>
+
+  <!-- PERSON 4 -->
+  <div class="form-box" id="form4">
+    <div class="form-row">
+      <input type="text" name="p4_name" placeholder="Name">
+      <input type="text" placeholder="Age">
+    </div>
+    <div class="form-row">
+      <input type="text" placeholder="Address">
+      <input type="text" name="p4_gender" placeholder="Gender">
+    </div>
+  </div>
+
+  <!-- ADD PERSON BUTTON -->
+  <button type="button" class="btn" onclick="addPerson()">Add Person</button>
+<button type="submit" class="btn" >Calculate Price</button>
+</form>
+
+</div>
+
+<script>
+let current = 1;
+
+function addPerson() {
+  if (current < 4) {
+    current++;
+    document.getElementById("form" + current).style.display = "block";
+  }
+}
+</script>
+
+<script>
+function updateFilledCount() {
+    let count = 0;
+
+    // only count continuous filled forms
+    for (let i = 1; i <= 4; i++) {
+        let nameField = document.querySelector(`[name="p${i}_name"]`);
+        
+        if (nameField && nameField.value.trim() !== "") {
+            count++;
+        } else {
+            break; // stop at first empty (important)
+        }
+    }
+
+    document.getElementById("filledCount").innerText = "Filled: " + count + " passengers";
+}
+
+// attach event listeners
+for (let i = 1; i <= 4; i++) {
+    let field = document.querySelector(`[name="p${i}_name"]`);
+    if (field) {
+        field.addEventListener("input", updateFilledCount);
+    }
+}
+
+</script>
+</body>
+</html>

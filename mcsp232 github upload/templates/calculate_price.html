@@ -1,0 +1,289 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Train Booking Login</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      height: 130vh;
+      background: linear-gradient(135deg, #4a90e2, #9013fe);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* NAVBAR */
+    nav {
+      width: 100%;
+      background-color: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+      color: white;
+      position: fixed;
+      top: 0;
+      z-index: 10;
+    }
+
+    nav .logo {
+      font-size: 26px;
+      font-weight: bold;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+    }
+
+    nav ul li {
+      margin-left: 30px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: white;
+      font-size: 18px;
+      transition: color 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #d0d0d0;
+    }
+
+    li a, .dropbtn {
+      display: inline-block;
+      color: white;
+      text-decoration: none;
+    }
+
+    li.dropdown {
+      display: inline-block;
+      position:relative;
+    }
+
+  .dropdown-content {
+  display: block;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  position: absolute;
+  background-color: white;
+  border-radius: 10px;
+  min-width: 180px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.25);
+  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+  overflow: hidden;
+}
+
+.dropdown:hover .dropdown-content {
+  opacity: 1;
+  transform: translateY(0);
+  visibility: visible;
+}
+
+.dropdown-content a {
+  color: #333;
+  padding: 14px 18px;
+  text-decoration: none;
+  display: block;
+  font-size: 16px;
+  transition: background-color 0.2s ease;
+}
+
+.dropdown-content a:hover {
+  background-color: #f2f2f2;
+}
+
+    /* LOGIN CONTAINER */
+    .info-container {
+      background-color: white;
+      padding: 50px 40px;
+      border-radius: 18px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      width: 100%;
+      max-width: 900px;
+      margin-top: 140px;
+    }
+
+    .info-container h2 {
+      text-align: center;
+      margin-bottom: 35px;
+      font-size: 28px;
+      color: #333;
+    }
+
+
+     .search-btn {
+      margin-left: 40px;
+      margin-top: 100px;
+      background-color: white;
+      color:#4a90e2;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 20px;
+      font-size: 32px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .search-btn:hover { background-color: #3c7cd7; }
+    
+    .submit-btn {
+      margin-top: 50px;
+      margin-left: 370px;
+      background-color: green;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 20px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .search-btn:hover { background-color: #454343; }
+
+
+    .footer-text {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 15px;
+      color: #777;
+    }
+
+    .footer-text a {
+      color: #4a90e2;
+      text-decoration: none;
+      font-size: 15px;
+    }
+
+    .footer-text a:hover {
+      text-decoration: underline;
+    }
+
+    table {
+      margin-top: 100px;
+      border-collapse: collapse;
+      width: 100%;
+      background-color: #fafafa;
+      color: #333;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    table, th, td { border: 1px solid #ddd; }
+    th, td { padding: 14px; text-align: center; }
+    th { background-color: #4a90e2; color: white; }
+    .book { background: green; color: white; border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer; }
+    
+    .button-link {
+    background-color: red; /* Green background */
+    border: none; /* Remove border */
+    color: white; /* White text */
+    padding: 15px 32px; /* Some padding */
+    text-align: center; /* Center the text */
+    text-decoration: none; /* Remove underline */
+    display: inline-block; /* Make it block-level for padding/margin */
+    font-size: 16px;
+    cursor: pointer; /* Add a mouse pointer on hover */
+  }
+    @media (max-width: 600px) {
+      nav ul {
+        display: none;
+      }
+
+      nav .logo {
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+ <!-- NAVBAR -->
+  <nav>
+    <div class="logo">Train Ticket Booking</div>
+    <ul>
+      <li><a href="{{ url_for('home') }}">Home</a></li>
+      <li class="dropdown"><a href="{{ url_for('logout') }}" class="dropbtn">logout</a>
+      </li>
+      <li class="dropdown"><a href="#" class="dropbtn">Reservation</a>
+         <div class="dropdown-content">
+           <a href="{{ url_for('trainRes') }}">Local Ticket</a>
+           <a href="{{ url_for('trainRes') }}">Mail Express</a>
+           <a href="{{ url_for('trainRes') }}">Super Fast</a>
+         </div>     
+      </li>
+      <li><a href="{{ url_for('help') }}">Help</a></li>
+    </ul>
+  </nav>
+<table>
+    <tr>
+        <th>Name</th>
+        <th>Gender</th>
+        <th>Price Per Person</th>
+    </tr>
+
+    <tr>
+        <td>{{ name }}</td>
+        <td>{{ gender }}</td>
+        <td>₹{{ fare }}</td>
+    </tr>
+     <tr>
+        <td>{{ namesec }}</td>
+        <td>{{ gendersec }}</td>
+        <td></td>
+    </tr>
+     <tr>
+        <td>{{ namethi }}</td>
+        <td>{{ genderthi }}</td>
+        <td></td>
+    </tr>
+     <tr>
+        <td>{{ namefou }}</td>
+        <td>{{ genderfou }}</td>
+        <td></td>
+    </tr>
+
+
+</table>
+<table>
+    <tr>
+        <th>Total Price</th>
+        <th>₹{{ total_price }}</th>
+    </tr>
+</table>
+<form action="/payment" method="POST">
+    
+    <input type="hidden" name="name" value="{{ name }}">
+    <input type="hidden" name="namesec" value="{{ namesec }}">
+    <input type="hidden" name="namethi" value="{{ namethi }}">
+    <input type="hidden" name="namefou" value="{{ namefou }}">
+
+    <input type="hidden" name="gender" value="{{ gender }}">
+    <input type="hidden" name="gendersec" value="{{ gendersec }}">
+    <input type="hidden" name="genderthi" value="{{ genderthi }}">
+    <input type="hidden" name="genderfou" value="{{ genderfou }}">
+
+    <input type="hidden" name="train_name" value="{{ train_name }}">
+    <input type="hidden" name="from1" value="{{ from1 }}">
+    <input type="hidden" name="to1" value="{{ to1 }}">
+    <input type="hidden" name="fare" value="{{ fare }}">
+    <input type="hidden" name="total_price" value="{{ total_price }}">
+    <input type="hidden" name="nop" value="{{ nop }}">
+    <input type="hidden" name="train_no" value="{{ train_no }}">
+    <input type="hidden" name="selClass" value="{{ selClass }}">
+    <input type="hidden" name="train_type" value="{{ train_type }}">
+    <input type="hidden" name="date1" value="{{ date1 }}">
+
+    <button type="submit" class="search-btn">Proceed To Pay</button>
+</form>
+</body>
+</html>

@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Train Booking Login</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      height: 200vh;
+      background: linear-gradient(135deg, #4a90e2, #9013fe);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* NAVBAR */
+    nav {
+      width: 100%;
+      background-color: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+      color: white;
+      position: fixed;
+      top: 0;
+      z-index: 10;
+    }
+
+    nav .logo {
+      font-size: 26px;
+      font-weight: bold;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+    }
+
+    nav ul li {
+      margin-left: 30px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: white;
+      font-size: 18px;
+      transition: color 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #d0d0d0;
+    }
+
+    li a, .dropbtn {
+      display: inline-block;
+      color: white;
+      text-decoration: none;
+    }
+
+    li.dropdown {
+      display: inline-block;
+      position:relative;
+    }
+
+  .dropdown-content {
+  display: block;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  position: absolute;
+  background-color: white;
+  border-radius: 10px;
+  min-width: 180px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.25);
+  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+  overflow: hidden;
+}
+
+.dropdown:hover .dropdown-content {
+  opacity: 1;
+  transform: translateY(0);
+  visibility: visible;
+}
+
+.dropdown-content a {
+  color: #333;
+  padding: 14px 18px;
+  text-decoration: none;
+  display: block;
+  font-size: 16px;
+  transition: background-color 0.2s ease;
+}
+
+.dropdown-content a:hover {
+  background-color: #f2f2f2;
+}
+    
+     .heading-container {
+      background-color: white;
+      position: centre;
+      padding: 50px 40px;
+      border-radius: 18px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      width: 100%;
+      max-width: 620px;
+      margin-top: 140px;
+    }
+
+    .heading-container h2 {
+      text-align: center;
+      margin-bottom: 35px;
+      font-size: 28px;
+      color: #333;
+    }
+
+    
+    .info-container {
+      background-color: white;
+      position: centre;
+      padding: 50px 40px;
+      border-radius: 18px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      width: 100%;
+      max-width: 1020px;
+      margin-top: 144px;
+    }
+
+    .info-container h2 {
+      text-align: center;
+      margin-bottom: 35px;
+      font-size: 28px;
+      color: #333;
+    }
+
+    .form-group {
+      margin-bottom: 25px;
+      display: grid;
+      grid-template-columns: 1fr 1fr; /* Creates three equal-width columns */
+      grid-gap: 20px;
+   
+    }
+    .form-group2 {
+      margin-bottom: 25px;
+      display: flex;
+      
+   
+    }
+
+    .form-group label {
+      margin-bottom: 8px;
+      color: #555;
+      font-size: 17px;
+    }
+
+    .form-group input {
+      width: 90%;
+      padding: 14px 26px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      font-size: 16px;
+      transition: border-color 0.3s;
+    }
+    .form-group select {
+
+      width: 90%;
+      padding: 14px 26px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      font-size: 16px;
+}
+    .form-group2 input {
+      width: 10%;
+      padding: 14px 26px;
+      margin-right: 5px;
+      margin-left: 5px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      font-size: 16px;
+      transition: border-color 0.3s;
+    }
+    
+    .form-group select {
+
+      width: 90%;
+      padding: 14px 26px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      font-size: 16px;
+}
+
+    .form-group input:focus {
+      border-color: #4a90e2;
+      outline: none;
+    }
+
+    .login-btn {
+      position:centre;
+      width: 30%;
+      padding: 14px;
+      background: #4a90e2;
+      border: none;
+      color: white;
+      font-size: 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .login-btn:hover {
+      background: #357ab8;
+    }
+
+    .footer-text {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 15px;
+      color: #777;
+    }
+
+    .footer-text a {
+      color: #4a90e2;
+      text-decoration: none;
+      font-size: 15px;
+    }
+
+    .footer-text a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 600px) {
+      nav ul {
+        display: none;
+      }
+
+      nav .logo {
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="logo">Train Ticket Booking</div>
+    <ul>
+      <li><a href="/adminTrainInfo">Train Information</a></li>
+      <li><a href="{{ url_for('adminLogout') }}">Logout</a></li>
+    </ul>
+  </nav>
+
+  <div class="heading-container">
+    <h1> Welcome to the Admin page ! <h1>
+  </div>
+  <!-- LOGIN FORM -->
+  <div class="info-container">
+    <h2>Train Info</h2>
+    <form action="{{ url_for('adminWelcome') }}" method="post">
+      <div>{{ msg }}</div>
+      <div class="form-group">
+        <div>
+        <label for="trainNumber">Train Number</label>
+        </div>
+        <div>
+        <label for="trainName">Train Name</label>
+        </div>
+      </div>
+      <div class="form-group">
+        <div>
+        <input type="number" id="trainNumber" name="TrainNumber" placeholder="Enter train number" required />
+        </div>
+        <div>
+        <input type="text" id="trainName" name="name" placeholder="Enter train name" required />
+        </div>
+      </div>
+      <div class="form-group">
+      <div> <label for="from1">From</label></div>
+      <div><label for="to1">To</label></div> 
+      </div> 
+      <div class="form-group">
+        <div>
+        <input type="text" id="from1" name="from1" placeholder="Enter your source station" required />
+        </div>
+        <div>
+        <input type=text" id="to1" name="to1" placeholder="Enter your destination station" required />
+        </div>
+      </div>
+      <div class="form-group">
+  <div>
+    <label for="train_type">Train Type</label>
+  </div>
+
+  <div>
+    <label for="local_fare">Local Fare</label>
+  </div>
+</div>
+
+<div class="form-group">
+
+  <div>
+    <select name="train_type" id="train_type">
+
+      <option value="mail">Mail / Express</option>
+
+      <option value="local">Local</option>
+
+    </select>
+  </div>
+
+  <div>
+    <input type="number"
+           name="local_fare"
+           placeholder="Local fare">
+  </div>
+
+</div>
+      <div class="form-group">
+         <div><label for="Class">Fare per Class</label></div>
+      </div>
+      <div class="form-group2">
+         <label for="ac1_fare">AC1</label>
+         <input type="number" step="0.01" name="ac1_fare">
+         <label for="ac2_fare">AC2</label>
+         <input type="number" step="0.01" name="ac2_fare">
+         <label for="ac3_fare">AC3</label>
+         <input type="number" step="0.01" name="ac3_fare">
+         <label for="sleeper_fare">SLEEPER</label>
+         <input type="number" step="0.01" name="sleeper_fare">
+      </div>
+      <div class="form-group">
+         <div><label for="SeatperClass">Number of Seats per Class</label></div>
+      </div>
+      <div class="form-group2">
+         <label for="ac1">AC1</label>
+         <input type="number" name="ac1">
+         <label for="ac2">AC2</label>
+         <input type="number" name="ac2">
+         <label for="ac3">AC3</label>
+         <input type="number" name="ac3">
+         <label for="sleeper">SLEEPER</label>
+         <input type="number" name="sleeper">
+         
+      </div>
+      <div class="form-group2">
+        <label for="avl_days"><b>Available Days</b></label>
+        <input id="avl_days" type="text" name="avl_days">
+        <input id="avl_days" type="text" name="avl_days">
+        <input id="avl_days" type="text" name="avl_days">
+        <input id="avl_days" type="text" name="avl_days">
+        <input id="avl_days" type="text" name="avl_days">
+        <input id="avl_days" type="text" name="avl_days">
+        <input id="avl_days" type="text" name="avl_days">
+      </div>
+      <div>
+      <button type="submit" class="login-btn">Submit</button>
+      </div class="form-group">
+    </form>
+  </div>
+
+</body>
+</html>

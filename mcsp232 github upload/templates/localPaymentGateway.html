@@ -1,0 +1,277 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Train Booking Login</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      height: 140vh;
+      background: linear-gradient(135deg, #4a90e2, #9013fe);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* NAVBAR */
+    nav {
+      width: 100%;
+      background-color: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+      color: white;
+      position: fixed;
+      top: 0;
+      z-index: 10;
+    }
+
+    nav .logo {
+      font-size: 26px;
+      font-weight: bold;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+    }
+
+    nav ul li {
+      margin-left: 30px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: white;
+      font-size: 18px;
+      transition: color 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #d0d0d0;
+    }
+
+    li a, .dropbtn {
+      display: inline-block;
+      color: white;
+      text-decoration: none;
+    }
+
+
+    li.dropdown {
+      display: inline-block;
+      position:relative;
+    }
+
+  .dropdown-content {
+  display: block;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  position: absolute;
+  background-color: white;
+  border-radius: 10px;
+  min-width: 180px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.25);
+  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+  overflow: hidden;
+}
+
+.dropdown:hover .dropdown-content {
+  opacity: 1;
+  transform: translateY(0);
+  visibility: visible;
+}
+
+.dropdown-content a {
+  color: #333;
+  padding: 14px 18px;
+  text-decoration: none;
+  display: block;
+  font-size: 16px;
+  transition: background-color 0.2s ease;
+}
+
+.dropdown-content a:hover {
+  background-color: #f2f2f2;
+}
+
+    /* LOGIN CONTAINER */
+    .info-container {
+      align-items: center;
+      background-color:#4a90e2;
+      padding: 50px 40px;
+      border-radius: 18px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      width: 100%;
+      max-width: 800px;
+      margin-top: 140px;
+    }
+
+    .info-container h2 {
+      text-align: center;
+      margin-bottom: 35px;
+      font-size: 28px;
+      color: #333;
+    }
+
+    .form-group {
+      align-items: center;
+      margin-right: 10px;
+      margin-top: 100px;
+      margin-bottom: 25px;
+      display:flex;
+    }
+
+    .form-group label {
+      display: flex;
+      margin-bottom: 8px;
+      color: white;
+      font-size: 20px;
+      width: 130px;
+    }
+
+    .form-group input {
+      display: flex;
+      width: 330px;
+      padding: 14px 16px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      margin-left:80px;
+
+      font-size: 16px;
+      transition: border-color 0.3s;
+    }
+
+    .form-group input:focus {
+      border-color: #4a90e2;
+      outline: none;
+    }
+
+     .search-btn {
+      margin-left: 200px;
+      margin-top: 100px;
+      background-color: white;
+      color:#4a90e2;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 20px;
+      font-size: 32px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .search-btn:hover { background-color: #3c7cd7; }
+
+
+    
+
+    table {
+      align-items: center;
+      width: 50%;
+      margin-left: 80px;
+      margin-top: 2px;
+      border-collapse: collapse;
+      background-color: #fafafa;
+      color: #333;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    table, th, td { border: 1px solid #ddd; }
+    th, td { padding: 14px; text-align: center; }
+    th { background-color: #4a90e2; color: white; }
+    .book { background: green; color: white; border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer; }
+    
+    .button-link {
+    background-color: red; /* Green background */
+    border: none; /* Remove border */
+    color: white; /* White text */
+    padding: 15px 32px; /* Some padding */
+    text-align: center; /* Center the text */
+    text-decoration: none; /* Remove underline */
+    display: inline-block; /* Make it block-level for padding/margin */
+    font-size: 16px;
+    cursor: pointer; /* Add a mouse pointer on hover */
+  }
+    @media (max-width: 600px) {
+      nav ul {
+        display: none;
+      }
+
+      nav .logo {
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+ <!-- NAVBAR -->
+  <nav>
+    <div class="logo">Train Ticket Booking</div>
+    <ul>
+      <li><a href="{{ url_for('home') }}">Home</a></li>
+      <li class="dropdown"><a href="#" class="dropbtn">Reservation</a>
+         <div class="dropdown-content">
+           <a href="{{ url_for('trainRes') }}">Local Ticket</a>
+           <a href="{{ url_for('trainRes') }}">Mail Express</a>
+           <a href="{{ url_for('trainRes') }}">Super Fast</a>
+         </div>     
+      </li>
+      <li><a href="{{ url_for('help') }}">Help</a></li>
+    </ul>
+  </nav>
+<form class="info-container" id="localpaymentForm" action="/generate_local_ticket" method="POST">
+    <div class="form-group">
+    <label for="upilink">Link to UPI</label>
+    <table><tr><td><a href="https://pay.google.com">google pay</a></td></tr></table>
+    </div>
+    <div class="form-group">
+    <label for="debitcard">Link to Debit Card</label>
+    <table><tr><td><a href="#">pay via debit</a></td></tr></table>
+    </div>
+
+
+<input type="hidden" name="train_name" value="{{ train_name }}">
+<input type="hidden" name="from1" value="{{ from1 }}">
+<input type="hidden" name="to1" value="{{ to1 }}">
+
+<input type="hidden" name="fare" value="{{ fare }}">
+<input type="hidden" name="train_no" value="{{ train_no }}">
+<input type="hidden" name="train_type" value="{{ train_type }}">
+<input type="hidden" name="date1" value="{{ date1 }}">
+    <div style="color: white;
+    text-align: center;
+    font-size: 32px;
+    font-weight: bold;
+    margin-top: 60px;">Fare: ₹{{ fare }}</div>
+    <div style="color: white;
+    text-align: center;
+    margin-top: 30px;
+    font-size: 18px;">Note: Only one local ticket can be booked per transaction.</div>
+    <button type="submit" class="search-btn">Generate Ticket</button>
+</form>
+<script>
+
+document.getElementById("localpaymentForm").addEventListener("submit", function() {
+
+    setTimeout(function() {
+
+        window.location.href = "/success";
+
+    }, 1500);
+
+});
+
+</script>
+</body>
+</html>

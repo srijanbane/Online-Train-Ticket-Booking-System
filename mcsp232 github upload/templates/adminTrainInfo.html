@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Train Information</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background: linear-gradient(135deg, #4a90e2, #9013fe);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+/* NAVBAR */
+
+nav{
+    width:100%;
+    background-color: rgba(255,255,255,0.15);
+    backdrop-filter: blur(10px);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 40px;
+    color:white;
+    position:fixed;
+    top:0;
+    z-index:10;
+}
+
+nav .logo{
+    font-size:26px;
+    font-weight:bold;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+}
+
+nav ul li{
+    margin-left:30px;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:white;
+    font-size:18px;
+    transition:0.3s;
+}
+
+nav ul li a:hover{
+    color:#d0d0d0;
+}
+
+/* MAIN CONTAINER */
+
+.main-container{
+    width:90%;
+    max-width:1100px;
+    margin-top:140px;
+}
+
+/* SEARCH BOX */
+
+.search-container{
+    background:white;
+    padding:40px;
+    border-radius:18px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+    margin-bottom:30px;
+}
+
+.search-container h1{
+    text-align:center;
+    margin-bottom:25px;
+    color:#333;
+}
+
+form{
+    display:flex;
+    gap:15px;
+}
+
+form input{
+    flex:1;
+    padding:14px;
+    border-radius:10px;
+    border:1px solid #ccc;
+    font-size:16px;
+}
+
+form button{
+    padding:14px 24px;
+    background:#4a90e2;
+    border:none;
+    color:white;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+form button:hover{
+    background:#357ab8;
+}
+
+/* INFO BOX */
+
+.info-container{
+    background:white;
+    padding:40px;
+    border-radius:18px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+.info-container h2{
+    margin-bottom:30px;
+    color:#333;
+    text-align:center;
+}
+
+/* TABLE */
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+table th{
+    background:#4a90e2;
+    color:white;
+    padding:14px;
+    font-size:17px;
+}
+
+table td{
+    padding:14px;
+    text-align:center;
+    border-bottom:1px solid #ddd;
+    font-size:16px;
+}
+
+table tr:hover{
+    background:#f5f5f5;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+
+<div class="logo">Train Ticket Booking</div>
+
+<ul>
+<li><a href="/adminWelcome">Admin Home</a></li>
+<li><a href="{{ url_for('adminLogout') }}">Logout</a></li>
+</ul>
+
+</nav>
+
+<div class="main-container">
+
+<!-- SEARCH -->
+
+<div class="search-container">
+
+<h1>Train Booking Status</h1>
+
+<form method="POST">
+
+<input 
+type="text"
+name="train_no"
+placeholder="Enter Train Number"
+required>
+
+<button type="submit">Search</button>
+
+</form>
+
+</div>
+
+<!-- RESULT -->
+
+{% if train_no %}
+
+<div class="info-container">
+
+<h2>Train Number : {{ train_no }}</h2>
+
+<table>
+
+<tr>
+<th>Class</th>
+<th>Available Seats</th>
+<th>Last Ticket</th>
+<th>Next Ticket</th>
+</tr>
+
+<tr>
+<td>AC1</td>
+<td>{{ train_data['ac1']['available_seats'] }}</td>
+<td>{{ train_data['ac1']['last_ticket'] }}</td>
+<td>{{ train_data['ac1']['next_ticket'] }}</td>
+</tr>
+
+<tr>
+<td>AC2</td>
+<td>{{ train_data['ac2']['available_seats'] }}</td>
+<td>{{ train_data['ac2']['last_ticket'] }}</td>
+<td>{{ train_data['ac2']['next_ticket'] }}</td>
+</tr>
+
+<tr>
+<td>AC3</td>
+<td>{{ train_data['ac3']['available_seats'] }}</td>
+<td>{{ train_data['ac3']['last_ticket'] }}</td>
+<td>{{ train_data['ac3']['next_ticket'] }}</td>
+</tr>
+
+<tr>
+<td>Sleeper</td>
+<td>{{ train_data['sleeper']['available_seats'] }}</td>
+<td>{{ train_data['sleeper']['last_ticket'] }}</td>
+<td>{{ train_data['sleeper']['next_ticket'] }}</td>
+</tr>
+
+</table>
+
+</div>
+
+{% endif %}
+
+</div>
+
+</body>
+</html>

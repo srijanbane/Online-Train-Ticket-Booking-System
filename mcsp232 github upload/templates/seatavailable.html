@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Train Search</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+
+    body {
+      height: 130vh;
+      background: linear-gradient(135deg, #4a90e2, #9013fe);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    nav {
+      width: 100%;
+      background-color: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+      color: white;
+      position: fixed;
+      top: 0;
+      z-index: 10;
+    }
+
+    nav .logo { font-size: 26px; font-weight: bold; }
+
+    nav ul { display: flex; list-style: none; }
+    nav ul li { margin-left: 30px; }
+    nav ul li a { text-decoration: none; color: white; font-size: 18px; transition: color 0.3s; }
+    nav ul li a:hover { color: #d0d0d0; }
+
+    li.dropdown { display: inline-block; position: relative; }
+    .dropdown-content {
+      display: block;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      position: absolute;
+      background-color: white;
+      border-radius: 10px;
+      min-width: 180px;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.25);
+      transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+      overflow: hidden;
+    }
+    .dropdown:hover .dropdown-content { opacity: 1; transform: translateY(0); visibility: visible; }
+    .dropdown-content a { color: #333; padding: 14px 18px; text-decoration: none; display: block; font-size: 16px; transition: background-color 0.2s ease; }
+    .dropdown-content a:hover { background-color: #f2f2f2; }
+
+    .search-container {
+      background-color: white;
+      padding: 40px 50px;
+      border-radius: 18px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      margin-top: 144px;
+      margin-bottom: 344px;
+      text-align: center;
+      width: 90%;
+      max-width: 900px;
+    }
+
+   
+    .form-group {
+      margin-bottom: 25px;
+      display: flex;
+      align-items:center;
+    }
+
+    .form-group label {
+      display: flex;
+      margin: 8px;
+      color: #555;
+      font-size: 17px;
+    }
+
+    .form-group input {
+      width: 40%;
+      padding: 10px 12px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      font-size: 16px;
+      transition: border-color 0.3s;
+    }
+
+    .form-group input:focus {
+      border-color: #4a90e2;
+      outline: none;
+    }
+
+    .search-btn {
+      margin-left: 20px;
+      background-color: #4a90e2;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 20px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .search-btn:hover { background-color: #3c7cd7; }
+
+    table {
+      margin-top: 30px;
+      border-collapse: collapse;
+      width: 100%;
+      background-color: #fafafa;
+      color: #333;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    table, th, td { border: 1px solid #ddd; }
+    th, td { padding: 14px; text-align: center; }
+    th { background-color: #4a90e2; color: white; }
+    .book { background: green; color: white; border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer; }
+  </style>
+  
+</head>
+<body>
+  <nav>
+    <div class="logo">Train Ticket Booking</div>
+    <ul>
+      <li><a href="{{ url_for('home') }}">Home</a></li>
+      <li><a href="{{ url_for('logout') }}">Logout</a></li>
+      <li class="dropdown"><a href="#" class="dropbtn">Reservation</a>
+        <div class="dropdown-content">
+          <a href="#">Local Ticket</a>
+          <a href="#">Mail Express</a>
+          <a href="#">Super Fast</a>
+        </div>     
+      </li>
+      <li><a href="{{ url_for('help') }}">Help</a></li>
+    </ul>
+  </nav>
+
+  <div class="search-container">
+    <form action="/seatavailability" method= "GET">
+      <input type="hidden" name="date1" value="{{ date1 }}">
+      <div class="form-group">
+      <label for="train_no" style="font-weight:bold; display:block; margin-bottom:6px;">Train Number</label>
+      <input type="text" name="train_no" value="{{ train_no }}" readonly>
+      <label for="TrainName" style="font-weight:bold; display:block; margin-bottom:6px;">Train Name</label>    
+      <input type="text" name="train_name" value="{{ train_name }}" readonly> 
+    
+      </div>
+
+      <div class="form-group">
+        <label for="from1" style="font-weight:bold; display:block; margin-bottom:6px;">From</label>
+        <input type="text" name="from1" value="{{ from1 }}" readonly>
+        <label for="to1" style="font-weight:bold; display:block; margin-bottom:6px;">To</label>
+        <input type="text" name="to1" value="{{ to1 }}" readonly>
+
+      </div>     
+
+      <div class="form-group">
+        <label for="ac1" style="font-weight:bold; display:block; margin-bottom:6px;">AC1</label>
+        <input type="text" name="ac1seats" value="{{ resultac1 }}" readonly>
+        <label for="ac2" style="font-weight:bold; display:block; margin-bottom:6px;">AC2</label>
+        <input type="text" name="ac2seats" value="{{ resultac2 }}" readonly>
+        <label for="ac3" style="font-weight:bold; display:block; margin-bottom:6px;">AC3</label>
+        <input type="text" name="ac3seats" value="{{ resultac3 }}" readonly>
+        <label for="sleeper" style="font-weight:bold; display:block; margin-bottom:6px;">SLEEPER</label>
+        <input type="text" name="sleeperseats" value="{{ resultsleeper }}" readonly>
+
+      </div>    
+
+     
+        <div class="form-group">
+        <label for="nop" style="font-weight:bold;  display:block; margin-bottom:6px;">Number of People</label>
+         <select    name="nop" id="nop"   required> 
+          <option value="">Select Number of People</option>
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+          <option value="6">6</option>
+          <option value="7">7</option>
+          <option value="8">8</option>
+          <option value="9">9</option>
+        </select>
+        <label for="selClass" style="font-weight:bold; display:block; margin-bottom:6px;">Class</label>
+        <select    name="selClass" id="selClass"   required> 
+          <option value="">Select Class</option>
+          <option value="ac1">AC1</option>
+          <option value="ac2">AC2</option>
+          <option value="ac3">AC3</option>
+          <option value="sleeper">SLEEPER</option>
+        </select>
+
+         
+      </div>
+<button type="submit" class="search-btn"  id="submitBtn">Submit</button>      
+          
+    </form>
+{% if status %}
+<div style="margin-top: 30px; width: 100%;">
+  <table>
+    <thead>
+      <tr>
+        <th>Train Number</th>
+        <th>Name</th>
+        <th>From</th>
+        <th>To</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>{{ train_no }}</td>
+        <td>{{ train_name }}</td>
+        <td>{{ from1 }}</td>
+        <td>{{ to1 }}</td>
+        <td>
+          {% if status == "CNF" %}
+            <span style="color: green; font-weight: bold;">CNF</span>
+          {% else %}
+            <span style="color: red; font-weight: bold;">WL</span>
+          {% endif %}
+        </td>
+        <td>
+          {% if status == "CNF" %}
+            <a href="/passenger_page?train_no={{ train_no }}&nop={{ request.args.get('nop') }}&selClass={{ request.args.get('selClass') }}&date1={{ date1 }}"
+               style="background: green; color: white; padding: 8px 12px; border-radius: 6px; text-decoration: none;">
+               Confirm
+            </a>
+          {% else %}
+            <a href="/passenger_page?train_no={{ train_no }}&nop={{ request.args.get('nop') }}&selClass={{ request.args.get('selClass') }}&date1={{ date1 }}"
+               style="background: red; color: white; padding: 8px 12px; border-radius: 6px; text-decoration: none;">
+               Join WL
+            </a>
+          {% endif %}
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+{% endif %}
+  </div>
+
+</body>
+</html>

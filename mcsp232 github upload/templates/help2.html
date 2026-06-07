@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Train Booking Home</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #4a90e2, #9013fe);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 100px;
+      padding-bottom: 40px;
+    }
+
+    nav {
+      width: 100%;
+      background-color: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+      color: white;
+      position: fixed;
+      top: 0;
+      z-index: 10;
+    }
+
+    nav .logo {
+      font-size: 26px;
+      font-weight: bold;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+    }
+
+    nav ul li {
+      margin-left: 30px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: white;
+      font-size: 18px;
+      transition: color 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #d0d0d0;
+    }
+
+    li a, .dropbtn {
+      display: inline-block;
+      color: white;
+      text-decoration: none;
+    }
+
+    li.dropdown {
+      display: inline-block;
+      position: relative;
+    }
+
+    .dropdown-content {
+      display: block;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      position: absolute;
+      background-color: white;
+      border-radius: 10px;
+      min-width: 180px;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.25);
+      transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+      overflow: hidden;
+    }
+
+    .dropdown:hover .dropdown-content {
+      opacity: 1;
+      transform: translateY(0);
+      visibility: visible;
+    }
+
+    .dropdown-content a {
+      color: #333;
+      padding: 14px 18px;
+      text-decoration: none;
+      display: block;
+      font-size: 16px;
+      transition: background-color 0.2s ease;
+    }
+
+    .dropdown-content a:hover {
+      background-color: #f2f2f2;
+    }
+
+    /* HOME CONTENT */
+    .home-container {
+      width: 100%;
+      max-width: 1100px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    .section {
+      background-color: white;
+      padding: 30px 25px;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      color: #333;
+    }
+
+    .section h2 {
+      font-size: 26px;
+      margin-bottom: 15px;
+    }
+
+    .section p {
+      font-size: 17px;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+    <!-- NAVBAR -->
+  <nav>
+    <div class="logo">Train Ticket Booking</div>
+    <ul>
+      <li><a href="{{ url_for('home') }}">Home</a></li>
+      <li><a href="logout">logout</a></li>
+      <li class="dropdown"><a href="#" class="dropbtn">Reservation</a>
+        <div class="dropdown-content">
+          <a href="{{ url_for('localtrainRes') }}">Local Ticket</a>
+          <a href="{{ url_for('trainRes') }}">Mail Express</a>
+          <a href="{{ url_for('cancellation') }}">Cancel Ticket</a>
+          
+        </div>
+      </li>
+    </ul>
+  </nav>
+    <div class="home-container">
+
+    <div class="section">
+
+        <h2>Help & Support</h2>
+
+        <p>
+            Thank you for using the Train Ticket Booking System.
+            We appreciate your trust in our platform and hope that your booking experience has been smooth and convenient.
+        </p>
+
+        <br>
+
+        <p>
+            This application has been developed to provide an easy and efficient train reservation experience for both local and mail/express train passengers.
+        </p>
+
+        <br>
+
+        <p>
+            If you have any questions, suggestions, or encounter any issues while using the application, please feel free to contact us using the details below.
+        </p>
+
+        <br><br>
+
+        <h2>Contact Information</h2>
+
+        <p>
+            <strong>Email:</strong><br>
+            support@trainticketbooking.com
+            support2@trainticketbooking.com
+        </p>
+
+        <br>
+
+        <p>
+            <strong>Phone:</strong><br>
+            +91 98765 43210
+            +91 98765 43121
+        </p>
+
+        <br>
+
+
+    </div>
+
+</div>
+</body>
+</html>
